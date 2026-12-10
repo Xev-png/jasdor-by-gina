@@ -1498,6 +1498,22 @@ textarea:disabled {
     display: inline-flex;
   }
 
+  .main-nav {
+    display: none;
+  }
+
+  .mobile-bottom-dock {
+    display: grid;
+  }
+
+  .app-main {
+    padding-bottom: 148px;
+  }
+
+  .site-footer {
+    padding-bottom: calc(var(--space-2xl) + 68px);
+  }
+
   .mobile-cart-bar.has-items {
     display: block;
   }
@@ -1509,15 +1525,6 @@ textarea:disabled {
   .select,
   .textarea {
     font-size: 16px;
-  }
-
-  /* Hide desktop nav links in top header, show fixed App Bottom Dock */
-  .main-nav {
-    display: none;
-  }
-
-  .mobile-bottom-dock {
-    display: grid;
   }
 
   .app-main {

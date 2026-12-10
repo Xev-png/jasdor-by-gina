@@ -743,6 +743,14 @@ function isAdminAuthorized(req) {
 
 function publicStorePayload() {
   // Never include adminSecretSlug or any admin metadata in public payload!
+  const pi = db.config.paymentInfo || {};
+  const customQris = pi.qrisImageData || pi.qrisImage || "";
+  const bankSummary =
+    pi.bankName && pi.bankAccount
+      ? `${pi.bankName} ${pi.bankAccount}${pi.bankHolder ? " (a.n. " + pi.bankHolder + ")" : ""}`
+      : "";
+  const altTransfer = [bankSummary, pi.ewalletNumber, pi.ewalletFallback].filter(Boolean).join(" · ");
+
   return {
     storeName: db.config.storeName,
     tagline: db.config.tagline,
@@ -756,11 +764,12 @@ function publicStorePayload() {
     bundleTiers: db.config.bundleTiers,
     promos: (db.config.promos || []).filter((p) => p.active),
     paymentInfo: {
-      qrisTitle: db.config.paymentInfo?.qrisTitle || "QRIS Jasdor by Gina",
-      hasCustomQris: Boolean(db.config.paymentInfo?.qrisImage),
-      qrisImage: db.config.paymentInfo?.qrisImage || "/api/qris.svg",
-      ewalletFallback: db.config.paymentInfo?.ewalletFallback || "",
-      expireMinutes: db.config.paymentInfo?.expireMinutes || 30
+      qrisTitle: pi.qrisMerchantName || pi.qrisTitle || "QRIS Jasdor by Gina",
+      qrisMerchantName: pi.qrisMerchantName || "",
+      hasCustomQris: Boolean(customQris),
+      qrisImage: customQris || "/api/qris.svg",
+      ewalletFallback: altTransfer,
+      expireMinutes: pi.expireMinutes || 30
     },
     wifiFore: db.config.wifiFore
   };
@@ -1448,6 +1457,12 @@ async function handleApi(req, res, urlObj) {
       if (Array.isArray(body.promos)) cfg.promos = body.promos;
       if (body.paymentInfo && typeof body.paymentInfo === "object") {
         cfg.paymentInfo = { ...cfg.paymentInfo, ...body.paymentInfo };
+        if (typeof body.paymentInfo.qrisImageData === "string" && body.paymentInfo.qrisImageData) {
+          cfg.paymentInfo.qrisImage = body.paymentInfo.qrisImageData;
+        }
+        if (typeof body.paymentInfo.qrisMerchantName === "string" && body.paymentInfo.qrisMerchantName.trim()) {
+          cfg.paymentInfo.qrisTitle = body.paymentInfo.qrisMerchantName.trim();
+        }
       }
       if (body.wifiFore && typeof body.wifiFore === "object") {
         cfg.wifiFore = { ...cfg.wifiFore, ...body.wifiFore };

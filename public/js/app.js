@@ -1442,6 +1442,24 @@
       const ord = data.order;
       state.currentTrackedOrder = ord;
 
+      const renderSig = [
+        ord.code,
+        ord.status,
+        ord.updatedAt,
+        ord.proofImage ? "1" : "0",
+        ord.foreOrderCode || "",
+        ord.forePickupName || "",
+        ord.adminNote || "",
+        data.paymentInfo?.hasCustomQris ? "custom" : "svg",
+        (data.paymentInfo?.qrisImage || "").length,
+        data.paymentInfo?.qrisMerchantName || "",
+        data.paymentInfo?.ewalletFallback || ""
+      ].join("|");
+      if (silent && state.lastOrderRenderSig === renderSig) {
+        return;
+      }
+      state.lastOrderRenderSig = renderSig;
+
       const stageOrder = ["baru", "diproses", "siap", "selesai"];
       const stageLabels = [
         { key: "baru", label: "1. Menunggu Bayar" },
@@ -1502,7 +1520,16 @@
                 <span class="badge-pill">${formatRp(ord.grandTotal)}</span>
               </div>
               <p class="outlet-addr">Pakai HP sendiri? Klik <strong>Simpan QRIS ke HP</strong> lalu pilih gambar dari galeri di aplikasi m-Banking / Dana / GoPay / ShopeePay.</p>
-              <img class="qris-img" id="live-qris-img" src="${escapeHtml(qrisSrc)}" width="250" height="295" alt="QRIS Jasdor by Gina" style="margin-inline: auto;">
+              ${
+                data.paymentInfo?.qrisMerchantName
+                  ? `<p class="outlet-addr" style="text-align: center; color: var(--color-accent);">Merchant: <strong>${escapeHtml(
+                      data.paymentInfo.qrisMerchantName
+                    )}</strong></p>`
+                  : ""
+              }
+              <img class="qris-img" id="live-qris-img" src="${escapeHtml(qrisSrc)}" alt="QRIS ${escapeHtml(
+                data.paymentInfo?.qrisMerchantName || "Jasdor by Gina"
+              )}" style="margin-inline: auto; width: 100%; max-width: 260px; height: auto; border: 2px solid var(--color-rule);">
               <div class="board-cta-row" style="justify-content: center;">
                 <button type="button" class="btn" id="download-qris-btn">Simpan QRIS ke HP</button>
                 <button type="button" class="btn-secondary" id="copy-nominal-btn">Salin Nominal (${formatRp(ord.grandTotal)})</button>
