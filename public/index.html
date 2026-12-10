@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0d2e93">
+  <title>JASDOR BY GINA — Order Online Fore Coffee Lebih Hemat</title>
+  <meta name="description" content="Jasa order online Fore Coffee se-Indonesia bareng Jasdor by Gina. Pilih outlet terdekat, racik minumanmu, bayar QRIS, langsung ambil di meja pickup.">
+  <base href="/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Rubik:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-lockup" data-nav="/" aria-label="Beranda Jasdor by Gina">
+        <span class="brand-seal" aria-hidden="true">JG</span>
+        <span class="brand-text-wrap">
+          <span class="brand-wordmark" id="hdr-store-name">Jasdor by Gina</span>
+          <span class="brand-subline">Fore Coffee Order Service</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="/" class="nav-tab is-active" data-nav="/" aria-current="page">Beranda</a>
+        <a href="/outlet" class="nav-tab" data-nav="/outlet">Pilih outlet</a>
+        <a href="/menu" class="nav-tab" data-nav="/menu">Menu Fore</a>
+        <a href="/pesanan" class="nav-tab" data-nav="/pesanan">Lacak pesanan</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="status-chip" id="hdr-status-chip" role="status" aria-live="polite">
+          <span class="status-led" aria-hidden="true"></span>
+          <span id="hdr-status-text">Toko buka</span>
+        </div>
+        <button type="button" class="btn" id="hdr-cart-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span id="hdr-cart-label">Bon (0)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container app-main" id="main-content">
+    <!-- Guided 3-Step Journey Strip (Makes ordering crystal-clear for everyone) -->
+    <div class="journey-bar" id="journey-bar" role="navigation" aria-label="Langkah pemesanan">
+      <button type="button" class="journey-step" id="jstep-1" data-nav="/outlet">
+        <span class="journey-num">1</span>
+        <span class="journey-text">
+          <span class="journey-title">Pilih Gerai</span>
+          <span class="journey-sub" id="jstep-1-sub">Pilih cabang terdekat</span>
+        </span>
+      </button>
+      <button type="button" class="journey-step" id="jstep-2" data-nav="/menu">
+        <span class="journey-num">2</span>
+        <span class="journey-text">
+          <span class="journey-title">Pilih Menu</span>
+          <span class="journey-sub" id="jstep-2-sub">79 menu Fore</span>
+        </span>
+      </button>
+      <button type="button" class="journey-step" id="jstep-3">
+        <span class="journey-num">3</span>
+        <span class="journey-text">
+          <span class="journey-title">Bayar &amp; Ambil</span>
+          <span class="journey-sub" id="jstep-3-sub">QRIS &amp; meja pickup</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="closed-banner" id="global-closed-banner" hidden>
+      <div>
+        <h2 class="closed-banner-title">Toko sedang istirahat sebentar</h2>
+        <p class="closed-banner-desc" id="global-closed-reason">Pesanan baru belum bisa dikirim sekarang, namun katalog menu dan harga tetap bisa dilihat.</p>
+      </div>
+      <a href="#" class="btn-secondary" id="closed-wa-ask" target="_blank" rel="noopener">Tanya WA Gina</a>
+    </div>
+
+    <!-- VIEW 1: BERANDA (/) -->
+    <section class="view-panel" id="view-home">
+      <div class="poster-hero">
+        <!-- Left: Cobalt Sunburst Poster Inspired by Gina's Poster -->
+        <div class="sunburst-stage">
+          <div class="poster-top-center">
+            <h1 class="poster-logo-main">
+              JASDOR
+              <span class="poster-logo-sub">BY GINA</span>
+            </h1>
+            <a href="https://wa.me/6285397339937" target="_blank" rel="noopener" class="poster-wa-pill" id="hero-wa-pill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              <span id="hero-wa-text">0853-9733-9937</span>
+            </a>
+            <p class="poster-tagline-box" id="home-tagline">
+              Jajan Fore Coffee tiap hari jauh lebih hemat bareng Gina! Pilih outlet terdekat, racik minumanmu, bayar via QRIS, langsung ambil di meja pickup tanpa antre.
+            </p>
+          </div>
+
+          <!-- 3-Cup Trio Showcase (Interactive) -->
+          <div class="trio-showcase" id="hero-trio-cups" aria-label="Menu favorit Fore Coffee"></div>
+
+          <div class="poster-bottom-bar">
+            <span class="cream-oval-badge">KHUSUS FORE COFFEE · HEMAT S/D 32RB!</span>
+            <div class="board-cta-row" style="justify-content: center;">
+              <button type="button" class="btn btn-lg" data-nav="/menu">Pesan Menu Fore</button>
+              <button type="button" class="btn-secondary btn-lg" data-nav="/outlet">Pilih Cabang</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Quick Pickup & Promo Ticket -->
+        <aside class="ticket-card" aria-label="Ringkasan cabang pickup dan promo">
+          <div class="ticket-head">
+            <h2 class="ticket-title">Tiket Pickup Cepat</h2>
+            <span class="badge-pill" id="home-outlet-badge">423 Gerai Resmi</span>
+          </div>
+
+          <div id="home-active-outlet-box">
+            <p class="section-sub">Cabang Fore terpilih saat ini:</p>
+            <p class="outlet-name" id="home-selected-outlet-name" style="margin-top: 4px;">Belum memilih cabang Fore</p>
+            <p class="outlet-addr" id="home-selected-outlet-addr" style="margin-top: 2px;">Klik tombol GPS di bawah untuk mencari cabang Fore terdekat dari HP kamu.</p>
+          </div>
+
+          <div class="slip-perforation">
+            <dl class="summary-dl">
+              <div class="summary-row">
+                <dt>Metode ambil</dt>
+                <dd><strong>Self-pickup di outlet</strong></dd>
+              </div>
+              <div class="summary-row is-savings">
+                <dt>Diskon pesan banyak</dt>
+                <dd>Beli 3+ ekstra hemat Rp3rb</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Voucher aktif</dt>
+                <dd id="home-promo-highlight"><strong>GINAHEMAT</strong> (-Rp3.000)</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="board-cta-row">
+            <button type="button" class="btn" id="home-locate-btn" style="flex: 1 1 auto;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="12" cy="12" r="8"></circle>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <span>Deteksi Cabang Terdekat</span>
+            </button>
+            <button type="button" class="btn-secondary" data-nav="/pesanan" style="flex: 1 1 auto;">Lacak Kode</button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 3-Column Utility Bar -->
+      <div class="utility-strip" role="region" aria-label="Pintasan layanan toko">
+        <div class="utility-cell">
+          <div>
+            <p class="utility-label">Status layanan</p>
+            <p class="utility-value" id="util-status-line">Buka, siap terima pesanan Fore</p>
+          </div>
+          <button type="button" class="btn-secondary" data-nav="/pesanan">Cek Order</button>
+        </div>
+        <div class="utility-cell">
+          <div>
+            <p class="utility-label">WiFi Fore Guest</p>
+            <p class="utility-value" id="util-wifi-val">Sandi: Foreveryone</p>
+          </div>
+          <button type="button" class="btn-secondary" id="util-wifi-copy">Salin</button>
+        </div>
+        <div class="utility-cell">
+          <div>
+            <p class="utility-label">Bagikan Jasdor</p>
+            <p class="utility-value">Ajak teman ngopi hemat</p>
+          </div>
+          <button type="button" class="btn-secondary" id="util-share-store">Bagikan</button>
+        </div>
+      </div>
+
+      <!-- Nearest / Featured Outlets Preview -->
+      <section aria-labelledby="home-outlets-head">
+        <div class="section-bar">
+          <div>
+            <h2 class="section-heading" id="home-outlets-head">Cabang Fore Siap Pickup</h2>
+            <p class="section-sub" id="home-outlets-sub">Ketuk cabang untuk langsung memilih minuman.</p>
+          </div>
+          <button type="button" class="btn-secondary" data-nav="/outlet">Semua Cabang</button>
+        </div>
+        <div class="outlet-grid" id="home-outlets-grid" style="padding-top: var(--space-md);"></div>
+      </section>
+
+      <!-- Signature Menu Highlights -->
+      <section aria-labelledby="home-fav-head">
+        <div class="section-bar">
+          <div>
+            <h2 class="section-heading" id="home-fav-head">Menu Fore Paling Laris</h2>
+            <p class="section-sub">Harga sudah termasuk voucher jasdor Gina, tanpa biaya tambahan tersembunyi.</p>
+          </div>
+          <button type="button" class="btn" data-nav="/menu">Lihat 79 Menu</button>
+        </div>
+        <div class="menu-grid" id="home-featured-grid" style="padding-top: var(--space-md);"></div>
+      </section>
+
+      <!-- 4 Steps Guide -->
+      <section aria-labelledby="home-steps-head">
+        <div class="section-bar">
+          <div>
+            <h2 class="section-heading" id="home-steps-head">Cara Order di Jasdor by Gina</h2>
+            <p class="section-sub">Empat langkah praktis langsung dari HP kamu.</p>
+          </div>
+        </div>
+        <ol class="steps-list" style="padding-top: var(--space-md);">
+          <li class="step-item">
+            <h3 class="step-title">Pilih Outlet &amp; Menu</h3>
+            <p class="step-desc">Pilih cabang Fore terdekat lalu atur ukuran cup, gula, es, susu oat, atau topping.</p>
+          </li>
+          <li class="step-item">
+            <h3 class="step-title">Buat Kode Order</h3>
+            <p class="step-desc">Isi nama panggilan barista lalu kirim format pesanan otomatis ke WA Gina.</p>
+          </li>
+          <li class="step-item">
+            <h3 class="step-title">Bayar via QRIS</h3>
+            <p class="step-desc">Scan QRIS sesuai total hematmu lalu unggah bukti bayar langsung di halaman pesanan.</p>
+          </li>
+          <li class="step-item">
+            <h3 class="step-title">Ambil Tanpa Antre</h3>
+            <p class="step-desc">Tunggu status menjadi Siap diambil, lalu sebut nama pickup di meja pengambilan Fore.</p>
+          </li>
+        </ol>
+      </section>
+    </section>
+
+    <!-- VIEW 2: PILIH OUTLET (/outlet) -->
+    <section class="view-panel" id="view-outlet" hidden>
+      <div class="section-bar">
+        <div>
+          <h1 class="section-heading">Pilih Gerai Resmi Fore Coffee</h1>
+          <p class="section-sub" id="outlet-count-info">423 gerai resmi Fore Coffee di seluruh Indonesia.</p>
+        </div>
+        <div class="board-cta-row">
+          <button type="button" class="btn" id="outlet-gps-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="12" cy="12" r="8"></circle>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span>Terdekat dariku (GPS)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-toolbar">
+        <div class="search-box">
+          <label class="visually-hidden" for="outlet-search-input">Cari gerai Fore atau nama jalan</label>
+          <input class="input" id="outlet-search-input" name="q" type="search" autocomplete="off" placeholder="Cari gerai atau jalan (misal: Tikala Manado, Wolter Monginsidi, Rawamangun)…">
+        </div>
+        <label class="filter-chip" for="outlet-only-open" style="cursor: pointer; gap: 6px;">
+          <input type="checkbox" id="outlet-only-open" checked>
+          <span>Hanya yang buka</span>
+        </label>
+      </div>
+
+      <div class="chip-scroll" id="outlet-city-chips" role="tablist" aria-label="Filter kota cabang Fore"></div>
+
+      <div class="outlet-grid" id="outlet-list-grid"></div>
+
+      <div id="outlet-load-more-wrap" style="display: flex; justify-content: center;" hidden>
+        <button type="button" class="btn-secondary btn-lg" id="outlet-load-more-btn">Tampilkan lebih banyak gerai</button>
+      </div>
+    </section>
+
+    <!-- VIEW 3: KATALOG MENU & BON PESANAN (/menu) -->
+    <section class="view-panel" id="view-menu" hidden>
+      <div class="selected-outlet-bar" id="menu-outlet-banner">
+        <div>
+          <h1 class="outlet-name" id="menu-outlet-title">Pilih gerai Fore dulu agar stok akurat</h1>
+          <p class="outlet-addr" id="menu-outlet-sub">Stok menu habis atau tersedia menyesuaikan masing-masing gerai Fore.</p>
+        </div>
+        <div class="board-cta-row">
+          <span class="badge-open" id="menu-outlet-live-badge" hidden>Buka</span>
+          <button type="button" class="btn" id="menu-pick-outlet-cta" data-nav="/outlet">Pilih Gerai</button>
+        </div>
+      </div>
+
+      <div class="menu-workspace">
+        <!-- Left Column: Search, Category Rail & Fore Items -->
+        <div>
+          <div class="filter-toolbar" style="padding-bottom: var(--space-sm);">
+            <div class="search-box">
+              <label class="visually-hidden" for="menu-search-input">Cari menu Fore Coffee</label>
+              <input class="input" id="menu-search-input" name="menuSearch" type="search" autocomplete="off" placeholder="Cari Aren Latte, Butterscotch, 1 Liter, Croissant…">
+            </div>
+            <button type="button" class="btn-ghost" id="menu-clear-search" hidden>Reset</button>
+            <label class="filter-chip" for="hide-soldout-check" style="cursor: pointer; gap: 6px;">
+              <input type="checkbox" id="hide-soldout-check">
+              <span>Sembunyikan habis</span>
+            </label>
+            <span class="badge-sage" id="menu-count-badge">79 menu</span>
+          </div>
+
+          <div class="category-rail">
+            <div class="chip-scroll" id="menu-category-tabs" role="tablist" aria-label="Kategori menu Fore Coffee"></div>
+          </div>
+
+          <div class="menu-sections" id="menu-catalog-container"></div>
+        </div>
+
+        <!-- Mobile Backdrop for Slide-Up Order Slip -->
+        <div class="mobile-slip-backdrop" id="mobile-slip-backdrop" hidden></div>
+
+        <!-- Right Column / Mobile Slide-Up Sheet: Bon Pesanan Gina -->
+        <aside class="order-slip" id="order-slip-panel" aria-label="Bon pesanan Fore">
+          <div class="sheet-grabber" aria-hidden="true"></div>
+          <div class="ticket-head">
+            <div>
+              <h2 class="ticket-title">Bon Pesanan Gina</h2>
+              <span class="badge-pill" id="slip-qty-badge" style="margin-top: 4px;">0 item</span>
+            </div>
+            <button type="button" class="btn-ghost slip-close-mobile" id="close-mobile-slip-btn">Tutup</button>
+          </div>
+
+          <div id="replaces-banner" class="bundle-nudge" hidden>
+            Mengganti pesanan <strong id="replaces-code-label"></strong>
+            <button type="button" class="btn-ghost" id="cancel-replace-btn" style="height: 28px; padding-inline: var(--space-xs);">Batal</button>
+          </div>
+
+          <div id="slip-empty-state" class="empty-box">
+            <p class="cart-line-name">Bon pesanan masih kosong</p>
+            <p class="cart-line-opts">Ketuk menu Fore favoritmu untuk mengatur ukuran cup, es, dan tingkat manis.</p>
+          </div>
+
+          <div id="slip-filled-body" hidden>
+            <!-- Sold-out warning if switching to an outlet where cart items are unavailable -->
+            <div id="slip-unavailable-box" class="closed-banner" hidden style="padding: var(--space-sm); margin-bottom: var(--space-sm);">
+              <div>
+                <p class="cart-line-name" style="color: var(--color-error);">Ada menu yang habis di gerai ini</p>
+                <p class="cart-line-opts" id="slip-unavailable-names"></p>
+              </div>
+              <button type="button" class="btn-secondary" id="remove-unavailable-btn" style="height: 32px;">Hapus item habis</button>
+            </div>
+
+            <div class="cart-lines" id="slip-lines-list"></div>
+
+            <div class="bundle-nudge" id="slip-bundle-nudge" style="margin-top: var(--space-sm);"></div>
+
+            <!-- Totals Breakdown -->
+            <div class="slip-perforation" style="margin-top: var(--space-sm);">
+              <dl class="summary-dl">
+                <div class="summary-row">
+                  <dt>Harga resmi outlet</dt>
+                  <dd id="sum-official">Rp0</dd>
+                </div>
+                <div class="summary-row">
+                  <dt>Subtotal harga Gina</dt>
+                  <dd id="sum-subtotal">Rp0</dd>
+                </div>
+                <div class="summary-row is-savings" id="sum-bundle-row" hidden>
+                  <dt>Hemat pesan banyak</dt>
+                  <dd id="sum-bundle">-Rp0</dd>
+                </div>
+                <div class="summary-row is-savings" id="sum-promo-row" hidden>
+                  <dt id="sum-promo-label">Voucher</dt>
+                  <dd id="sum-promo">-Rp0</dd>
+                </div>
+                <div class="summary-row" id="sum-bag-row" hidden>
+                  <dt>Tas belanja</dt>
+                  <dd id="sum-bag">+Rp0</dd>
+                </div>
+                <div class="summary-row is-total">
+                  <dt>Total bayar</dt>
+                  <dd id="sum-grand">Rp0</dd>
+                </div>
+                <div class="summary-row is-savings">
+                  <dt>Total kamu hemat</dt>
+                  <dd id="sum-savings">Rp0</dd>
+                </div>
+              </dl>
+            </div>
+
+            <!-- Simplified Customer Checkout Form -->
+            <form id="checkout-form" class="slip-perforation" style="display: flex; flex-direction: column; gap: var(--space-sm); margin-top: var(--space-sm);">
+              <div class="field-group">
+                <label class="field-label" for="cust-name">Nama panggilan di meja pickup (Wajib)</label>
+                <input class="input" id="cust-name" name="customerName" type="text" autocomplete="name" maxlength="28" placeholder="Contoh: Raka" required>
+              </div>
+
+              <!-- Optional Collapsible Voucher / Bag / WA Stamp / Traktiran -->
+              <details class="extras-details">
+                <summary>Voucher, Tas Belanja &amp; Nomor WA (Opsional)</summary>
+                <div style="display: flex; flex-direction: column; gap: var(--space-sm); padding-top: var(--space-xs);">
+                  <div class="field-group">
+                    <label class="field-label" for="promo-input">Kode voucher hemat</label>
+                    <div class="board-cta-row">
+                      <input class="input" id="promo-input" name="promoCode" type="text" autocomplete="off" placeholder="Ketik GINAHEMAT" style="flex: 1 1 120px; height: 38px;">
+                      <button type="button" class="btn-secondary" id="apply-promo-btn" style="height: 38px;">Pakai</button>
+                    </div>
+                    <span class="field-help" id="promo-feedback"></span>
+                  </div>
+
+                  <label class="board-cta-row" for="bag-checkbox" style="cursor: pointer; font-size: var(--text-sm); font-weight: 600;">
+                    <input type="checkbox" id="bag-checkbox" name="useBag" style="width: 18px; height: 18px;">
+                    <span>Tambah tas belanja kain (+Rp2.000)</span>
+                  </label>
+
+                  <div class="field-group">
+                    <label class="field-label" for="cust-phone">Nomor WhatsApp (kumpul stamp loyalitas)</label>
+                    <input class="input" id="cust-phone" name="customerPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="0812xxxx" style="height: 38px;">
+                    <span class="field-help" id="stamp-status-help">Dapat 1 stamp tiap cup selesai.</span>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="cust-gift">Traktiran dari (jika kirim ke teman)</label>
+                    <input class="input" id="cust-gift" name="giftFrom" type="text" autocomplete="off" maxlength="32" placeholder="Kosongkan jika untuk sendiri" style="height: 38px;">
+                  </div>
+                </div>
+              </details>
+
+              <button type="submit" class="btn btn-lg" id="submit-order-btn" style="width: 100%;">
+                Lanjut Bayar QRIS
+              </button>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 4: LACAK & BAYAR PESANAN (/pesanan & /pesanan/:code) -->
+    <section class="view-panel" id="view-tracker" hidden>
+      <div class="section-bar">
+        <div>
+          <h1 class="section-heading">Lacak &amp; Bayar Pesanan</h1>
+          <p class="section-sub">Masukkan kode pesanan (misal JBG-7K2M) atau pilih dari daftar pesanan di HP ini.</p>
+        </div>
+      </div>
+
+      <form class="filter-toolbar" id="tracker-search-form">
+        <div class="search-box" style="max-width: 380px;">
+          <label class="visually-hidden" for="tracker-code-input">Kode pesanan</label>
+          <input class="input" id="tracker-code-input" name="orderCode" type="text" autocomplete="off" placeholder="Ketik kode pesanan, misal JBG-8X4P" required>
+        </div>
+        <button type="submit" class="btn">Cari pesanan</button>
+      </form>
+
+      <!-- Active Order Detail Container -->
+      <div id="tracker-detail-area" hidden></div>
+
+      <!-- Device Saved Orders -->
+      <section aria-labelledby="device-orders-head">
+        <div class="section-bar">
+          <div>
+            <h2 class="section-heading" id="device-orders-head">Pesanan di Perangkat Ini</h2>
+            <p class="section-sub">Tersimpan otomatis di browser HP atau laptopmu.</p>
+          </div>
+        </div>
+        <div class="outlet-grid" id="device-orders-list" style="padding-top: var(--space-md);"></div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Mobile Floating Checkout Pill (Sits neatly above Bottom Dock) -->
+  <div class="mobile-cart-bar" id="mobile-cart-bar">
+    <div class="mobile-cart-shell">
+      <span id="mobile-cart-summary">0 item di bon</span>
+      <button type="button" class="btn" id="mobile-scroll-to-slip" style="height: 36px;">Buka Bon</button>
+    </div>
+  </div>
+
+  <!-- Handphone App Bottom Navigation Dock -->
+  <nav class="mobile-bottom-dock" aria-label="Navigasi aplikasi mobile">
+    <a href="/" class="dock-item is-active" data-nav="/">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+      <span>Beranda</span>
+    </a>
+    <a href="/outlet" class="dock-item" data-nav="/outlet">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+        <circle cx="12" cy="10" r="3"></circle>
+      </svg>
+      <span>Outlet</span>
+    </a>
+    <a href="/menu" class="dock-item" data-nav="/menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+        <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+        <line x1="6" y1="1" x2="6" y2="4"></line>
+        <line x1="10" y1="1" x2="10" y2="4"></line>
+        <line x1="14" y1="1" x2="14" y2="4"></line>
+      </svg>
+      <span>Menu Fore</span>
+    </a>
+    <a href="/pesanan" class="dock-item" data-nav="/pesanan">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="16" y1="13" x2="8" y2="13"></line>
+        <line x1="16" y1="17" x2="8" y2="17"></line>
+      </svg>
+      <span>Pesanan</span>
+    </a>
+  </nav>
+
+  <!-- Product Customization Modal / Mobile Bottom Sheet -->
+  <div class="modal-backdrop" id="customizer-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cust-modal-title">
+    <div class="modal-dialog">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div>
+          <h2 class="ticket-title" id="cust-modal-title">Racik minuman</h2>
+          <p class="section-sub" id="cust-modal-desc"></p>
+        </div>
+        <button type="button" class="modal-close-pill" id="cust-modal-close" aria-label="Tutup jendela racikan">Tutup</button>
+      </div>
+      <div class="modal-body" id="cust-modal-body"></div>
+      <div class="modal-footer">
+        <div class="qty-stepper">
+          <button type="button" class="qty-btn" id="modal-qty-minus" aria-label="Kurangi jumlah">-</button>
+          <span class="num" id="modal-qty-val">1</span>
+          <button type="button" class="qty-btn" id="modal-qty-plus" aria-label="Tambah jumlah">+</button>
+        </div>
+        <button type="button" class="btn" id="modal-add-btn">Tambah ke bon</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div style="display: flex; flex-direction: column; gap: var(--space-xs); max-width: 52ch;">
+        <p class="brand-wordmark" id="ftr-store-name">JASDOR BY GINA</p>
+        <p class="section-sub">
+          Jasa order online mandiri khusus menu Fore Coffee se-Indonesia. Harga dan ketersediaan item mengikuti masing-masing cabang saat pesanan diproses.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="/outlet" data-nav="/outlet">423 Gerai Fore</a>
+        <a href="/menu" data-nav="/menu">79 Menu Fore</a>
+        <a href="/pesanan" data-nav="/pesanan">Lacak Pesanan</a>
+        <a href="https://wa.me/6285397339937" id="ftr-wa-chat" target="_blank" rel="noopener">WA Gina (0853-9733-9937)</a>
+        <a href="https://wa.me/6285397339937" id="ftr-wa-channel" target="_blank" rel="noopener">Info Promo</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+:root {
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 36px;
+  --space-2xl: 56px;
+  --space-3xl: 88px;
+  --space-4xl: 128px;
+
+  --text-xs: 0.76rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.16rem;
+  --text-xl: 1.38rem;
+  --text-2xl: 1.72rem;
+  --text-3xl: 2.35rem;
+  --text-hero: clamp(2.1rem, 5vw, 3.35rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 360ms;
+
+  --container: 1320px;
+  --gutter: 32px;
+  --gap-columns: 24px;
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-dock: 350;
+  --z-modal: 450;
+  --z-toast: 550;
+
+  /* JASDOR BY GINA Poster Palette: Vintage Cream + Royal Cobalt + Pop Tangerine */
+  --color-paper: oklch(95.2% 0.024 85);
+  --color-paper-2: oklch(91.6% 0.035 84);
+  --color-paper-3: oklch(87.8% 0.044 83);
+  --color-surface-card: oklch(98.8% 0.010 86);
+
+  --color-ink: oklch(23.5% 0.095 264);
+  --color-ink-2: oklch(34.0% 0.085 264);
+  --color-muted: oklch(46.0% 0.055 260);
+
+  /* Primary Royal Cobalt Blue */
+  --color-accent: oklch(36.0% 0.190 264);
+  --color-accent-hover: oklch(30.5% 0.180 264);
+  --color-accent-ray: oklch(32.5% 0.182 264);
+  --color-accent-deep: oklch(24.5% 0.135 264);
+  --color-accent-ink: oklch(98.0% 0.012 85);
+  --color-cobalt-tint: oklch(92.8% 0.036 260);
+
+  /* Pop Tangerine Retro Orange */
+  --color-pop: oklch(69.5% 0.182 52);
+  --color-pop-hover: oklch(64.5% 0.186 48);
+  --color-pop-deep: oklch(55.5% 0.182 43);
+  --color-pop-ink: oklch(21.0% 0.095 264);
+  --color-pop-tint: oklch(93.8% 0.045 58);
+
+  --color-rule: oklch(31.0% 0.155 264);
+  --color-rule-soft: oklch(82.0% 0.038 258);
+  --color-focus: oklch(65.0% 0.185 48);
+
+  --color-error: oklch(51.0% 0.195 27);
+  --color-error-tint: oklch(93.8% 0.034 27);
+  --color-success: oklch(52.0% 0.145 152);
+  --color-success-tint: oklch(93.0% 0.042 152);
+  --color-overlay: oklch(19.0% 0.075 264 / 0.62);
+
+  --font-display: "Rubik", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-display);
+
+  --radius-card: 18px;
+  --radius-inner: 12px;
+  --radius-pill: 999px;
+  --rule-hair: 1.5px;
+  --rule-retro: 2px;
+  --shadow-pop: 4px 4px 0 var(--color-rule);
+  --shadow-pop-sm: 2.5px 2.5px 0 var(--color-rule);
+  --shadow-pop-orange: 4px 4px 0 var(--color-pop);
+  --tracking-display: -0.02em;
+}
+
+@media (max-width: 60rem) {
+  :root {
+    --gutter: 20px;
+  }
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --gutter: 14px;
+    --gap-columns: 14px;
+    --radius-card: 16px;
+    --radius-inner: 10px;
+  }
+}
